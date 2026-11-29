@@ -1,0 +1,24 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Website dev server" type="js.build_tools.npm">
+    <!--
+      Serves the website at http://localhost:8080 with live reload.
+
+      Runs `npm run dev` in website/ (Eleventy serve mode plus the
+      Tailwind CLI in watch mode), so `_site` is the web root.
+
+      Do NOT preview by opening website/_site/index.html through the
+      IDE's built-in file server: the site uses root-absolute URLs
+      (/assets/..., /firmware/..., /hardware/), and that server roots
+      at the project directory, so every asset 404s and the browser
+      reports "Refused to apply style ... MIME type text/html".
+    -->
+    <package-json value="$PROJECT_DIR$/website/package.json" />
+    <command value="run" />
+    <scripts>
+      <script value="dev" />
+    </scripts>
+    <node-interpreter value="project" />
+    <envs />
+    <method v="2" />
+  </configuration>
+</component>

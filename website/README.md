@@ -13,6 +13,17 @@ npm install
 npm run dev      # http://localhost:8080, hot reload
 ```
 
+> **Preview at `http://localhost:8080`, not by opening `_site/index.html`.**
+> The site uses root-absolute URLs (`/assets/…`, `/firmware/…`, `/hardware/`),
+> so `_site` must be the web root. Opening the built file directly (for
+> example through an IDE's built-in file server, which roots at the project
+> directory) makes every asset 404 and the browser rejects the HTML fallback
+> with `MIME type ('text/html') is not a supported stylesheet MIME type`.
+>
+> In CLion, run the **Website dev server** configuration (`.run/Website
+> Dev.run.xml`) and open <http://localhost:8080>. To preview a plain build
+> instead: `npm run build && python3 -m http.server 8000 --directory _site`.
+
 ## Build
 
 ```bash
