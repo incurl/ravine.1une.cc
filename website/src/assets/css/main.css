@@ -45,6 +45,48 @@
            text-po33-700 dark:text-po33-300;
   }
 
+  /* ─── Navigation ────────────────────────────────────────────
+   * Shared link styles for the header. Kept in one place so the
+   * desktop bar, the Home dropdown, and the mobile menu stay in
+   * sync. The active variant marks the section the current page
+   * belongs to (e.g. /reader/makers/… highlights Home ▾ → Reader). */
+  .nav-link {
+    @apply inline-flex items-center gap-1.5 px-3 py-2 rounded-md
+           text-slate-700 dark:text-slate-300
+           hover:text-po33-600 dark:hover:text-po33-400
+           hover:bg-slate-100 dark:hover:bg-slate-800
+           transition-colors;
+  }
+  .nav-link-active {
+    @apply text-po33-700 dark:text-po33-300 font-semibold
+           bg-po33-100 dark:bg-po33-900/40;
+  }
+  .nav-caret {
+    @apply inline-flex items-center justify-center w-7 h-7 rounded-md
+           text-slate-500 dark:text-slate-400
+           hover:bg-slate-100 dark:hover:bg-slate-800
+           transition-transform;
+  }
+  .nav-submenu-link {
+    @apply flex flex-col rounded-lg px-3 py-2
+           hover:bg-slate-100 dark:hover:bg-slate-800
+           transition-colors;
+  }
+  .nav-submenu-link-active {
+    @apply bg-po33-100 dark:bg-po33-900/40;
+  }
+  .nav-mobile-link {
+    @apply block py-2 text-slate-700 dark:text-slate-300
+           hover:text-po33-600 dark:hover:text-po33-400;
+  }
+  .nav-mobile-sublink {
+    @apply block py-1.5 text-sm text-slate-600 dark:text-slate-400
+           hover:text-po33-600 dark:hover:text-po33-400;
+  }
+  .nav-mobile-sublink-active {
+    @apply text-po33-700 dark:text-po33-300 font-semibold;
+  }
+
   /* Home-page hero: a soft orange "ember" radial glow behind the
    * product image. The gradient is the existing po33 palette (the
    * same orange that powers the buttons and links), so the image

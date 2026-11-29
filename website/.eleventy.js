@@ -211,6 +211,33 @@ module.exports = function (eleventyConfig) {
     ...musicCourseAnnotated,
   ]);
 
+  /* Active-section helper for the navbar. Returns true when the
+   * current page URL matches one of the section's URL prefixes.
+   * The root prefix "/" is special-cased: it matches only the home
+   * page itself, not every URL on the site. */
+  eleventyConfig.addFilter("navActive", (url, prefixes) => {
+    if (!url || !Array.isArray(prefixes)) return false;
+    return prefixes.some((prefix) =>
+      prefix === "/" ? url === "/" : url.startsWith(prefix)
+    );
+  });
+
+  /* ARIA supplement to `navActive`: returns "page" when the URL is
+   * exactly the link's own href, "true" when the section is an
+   * ancestor of the current page (e.g. Reader while reading a
+   * chapter), and "" when the section is not active. Home uses a
+   * wide `match` list for highlighting, so exactness is keyed off
+   * `href` rather than the prefix list. */
+  eleventyConfig.addFilter("navCurrent", (url, href, prefixes) => {
+    if (!url) return "";
+    if (url === href) return "page";
+    if (!Array.isArray(prefixes)) return "";
+    const active = prefixes.some((prefix) =>
+      prefix === "/" ? url === "/" : url.startsWith(prefix)
+    );
+    return active ? "true" : "";
+  });
+
   /* Short literal for use in templates: ordinalize a number. */
   eleventyConfig.addFilter("ordinal", (n) => {
     const s = ["th", "st", "nd", "rd"];

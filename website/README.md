@@ -51,15 +51,19 @@ website/
 ├── tailwind.config.js
 ├── postcss.config.js
 ├── src/
-│   ├── _data/site.js
-│   ├── _includes/{base,navbar,footer}.njk
+│   ├── _data/site.js          # name, URLs, licence
+│   ├── _data/nav.js           # ← navigation hierarchy (single source of truth)
+│   ├── _data/books.js         # reader book metadata
+│   ├── _includes/{base,navbar,footer,reader-base,book-cover}.njk
 │   ├── assets/{css,js,img}/
-│   ├── index.njk            # /
-│   ├── hardware.njk         # /hardware/
-│   ├── workflow.njk         # /workflow/
-│   ├── docs.njk             # /docs/
-│   └── download.njk         # /download/
-└── public/                  # passthrough copied to _site/
+│   ├── index.njk              # /            Home — the PO-33 product
+│   ├── hardware.njk           # /hardware/      ┐
+│   ├── workflow.njk           # /workflow/      │ secondary pages,
+│   ├── docs.njk               # /docs/          │ grouped under Home
+│   ├── download.njk           # /download/      │ in the navbar dropdown
+│   ├── design.njk             # /design/        ┘
+│   └── reader/                # /reader/…      ┘
+└── public/                    # passthrough copied to _site/
     ├── CNAME
     ├── favicon.svg
     └── firmware/
@@ -67,3 +71,23 @@ website/
         ├── README.md
         └── *.bin (placeholders)
 ```
+
+> `/wiki/`, `/memos/`, and `/forum/` are **not built by Eleventy**. They are
+> top-level links to a separate project and are listed in `src/_data/nav.js`
+> on purpose.
+
+### Navigation
+
+The site has four top-level destinations:
+
+```
+Home (the PO-33 product)   Wiki   Memos   Forum
+ └─ Hardware · Workflow · Docs · Design · Reader · Download
+```
+
+The Wiki / Memos / Forum links are served outside this repository; only the
+Home section is built here. To add, rename, or reorder a link, edit
+[`src/_data/nav.js`](./src/_data/nav.js). The navbar (desktop dropdown +
+mobile menu), the home-page product grid, and the footer all render from that
+one file. The `navActive` filter in `.eleventy.js` highlights the section a
+page belongs to.

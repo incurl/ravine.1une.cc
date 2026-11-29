@@ -4,32 +4,32 @@ title: Home
 description: A pocket-sized PO-33 K.O! emulator on ESP32-S3. Browser-flashable firmware with 40s sampling, 16-step sequencer, and 16 punch-in effects.
 ---
 
-<section class="pt-12 md:pt-20 pb-12">
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-center">
+<!-- ─── Hero ──────────────────────────────────────────────────── -->
+<section class="pt-12 md:pt-20 pb-14">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 items-center">
     <div class="max-w-xl">
-      <div class="flex items-center gap-2 mb-4 flex-wrap">
-        <span class="badge">ESP-IDF v6.0</span>
-        <span class="badge">AMY synth</span>
+      <div class="flex items-center gap-2 mb-5 flex-wrap">
         <span class="badge">ESP32-S3</span>
+        <span class="badge">AMY synth</span>
+        <span class="badge">MIT licensed</span>
       </div>
-      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.05]">
         <span class="text-po33-600">PO-33</span> K.O!
         <span class="block text-2xl md:text-3xl font-semibold text-slate-600 dark:text-slate-400 mt-2">
           for ESP32-S3
         </span>
       </h1>
-      <p class="mt-6 text-xl text-slate-600 dark:text-slate-400 max-w-2xl">
+      <p class="mt-6 text-xl text-slate-600 dark:text-slate-400 max-w-xl">
         A pocket-sized sampler on a $5 dev board. AMY-powered, 16-step,
-        16 punch-in effects, 40&nbsp;s of sampling. Flash from your browser
-        — no toolchain required.
+        16 punch-in effects, 40&nbsp;s of sampling — flashable from your
+        browser in one click.
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href="#flash" class="btn-primary">⚡ Flash Firmware</a>
+        <a href="#flash" class="btn-primary">⚡ Flash firmware</a>
+        <a href="#explore" class="btn-secondary">Explore the PO-33 →</a>
         <a href="{{ site.repo_url }}"
            target="_blank" rel="noopener"
-           class="btn-secondary">View Source ↗</a>
-        <a href="/hardware/" class="btn-secondary">Hardware Guide →</a>
-        <a href="/community/" class="btn-secondary">Join Community →</a>
+           class="btn-secondary">Source ↗</a>
       </div>
     </div>
 
@@ -48,176 +48,120 @@ description: A pocket-sized PO-33 K.O! emulator on ESP32-S3. Browser-flashable f
   </div>
 </section>
 
-<!-- Flasher -->
-<section id="flash" class="py-12 border-t border-slate-200 dark:border-slate-800">
-  <h2 class="section-title">⚡ Flash from your browser</h2>
+<!-- ─── Spec strip ────────────────────────────────────────────── -->
+<section class="pb-10">
+  <dl class="grid grid-cols-2 md:grid-cols-4 gap-px overflow-hidden rounded-xl
+             bg-slate-200 dark:bg-slate-800
+             border border-slate-200 dark:border-slate-800 text-center">
+    <div class="bg-white dark:bg-slate-900 px-4 py-5">
+      <dt class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Sampling</dt>
+      <dd class="mt-1 text-2xl font-bold text-po33-600 dark:text-po33-400">40 s</dd>
+    </div>
+    <div class="bg-white dark:bg-slate-900 px-4 py-5">
+      <dt class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Sequencer</dt>
+      <dd class="mt-1 text-2xl font-bold text-po33-600 dark:text-po33-400">16-step</dd>
+    </div>
+    <div class="bg-white dark:bg-slate-900 px-4 py-5">
+      <dt class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Punch-in FX</dt>
+      <dd class="mt-1 text-2xl font-bold text-po33-600 dark:text-po33-400">16</dd>
+    </div>
+    <div class="bg-white dark:bg-slate-900 px-4 py-5">
+      <dt class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Dev board</dt>
+      <dd class="mt-1 text-2xl font-bold text-po33-600 dark:text-po33-400">$5</dd>
+    </div>
+  </dl>
+</section>
+
+<!-- ─── Flasher ───────────────────────────────────────────────── -->
+<section id="flash" class="py-10 border-t border-slate-200 dark:border-slate-800">
+  <div class="card md:flex md:items-center md:justify-between gap-6 text-center md:text-left">
+    <div>
+      <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100">
+        ⚡ Flash from your browser
+      </h2>
+      <p class="card-text mt-1 max-w-md">
+        Plug in your ESP32-S3 and click — no <code class="text-po33-600">esptool</code>,
+        no Python, no toolchain.
+      </p>
+    </div>
+    <div class="mt-4 md:mt-0 shrink-0">
+      <esp-web-install-button manifest="/firmware/manifest.json">
+        <button slot="activate" class="btn-primary">
+          ⚡ Flash PO-33 K.O!
+        </button>
+        <span slot="unsupported">
+          <span class="block text-amber-600 dark:text-amber-400">
+            Web Serial not supported in this browser — use Chrome, Edge, or Firefox over HTTPS.
+          </span>
+        </span>
+        <span slot="not-allowed">
+          <span class="block text-red-600 dark:text-red-400">
+            HTTPS is required for flashing.
+          </span>
+        </span>
+      </esp-web-install-button>
+      <p class="mt-2 text-xs text-slate-500 dark:text-slate-500">
+        Chrome 89+ · Edge 89+ · Firefox 113+ ·
+        <a href="/download/" class="underline hover:text-po33-600">raw binaries</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Product hub: the six secondary pages ──────────────────── -->
+<section id="explore" class="py-12 border-t border-slate-200 dark:border-slate-800">
+  <h2 class="section-title">Everything about the PO-33</h2>
   <p class="section-lede">
-    Plug in your ESP32-S3 dev board, click the button, and
-    <a href="https://esphome.github.io/esp-web-tools/" target="_blank" rel="noopener"
-       class="text-po33-600 hover:underline">ESP Web Tools</a>
-    will do the rest. No <code>esptool</code>, no Python, no PlatformIO.
+    The product manual, split into six short sections.
   </p>
 
-  <div class="card max-w-xl mx-auto text-center">
-    <esp-web-install-button manifest="/firmware/manifest.json">
-      <button slot="activate" class="btn-primary text-lg">
-        ⚡ Flash PO-33 K.O! Firmware
-      </button>
-      <span slot="unsupported">
-        <div class="text-amber-600 dark:text-amber-400 mt-4">
-          Web Serial not supported in this browser.
-          Please use Chrome, Edge, or Firefox over HTTPS.
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {% for item in nav.product %}
+      <a href="{{ item.href }}"
+         class="card group hover:border-po33-500 hover:shadow-md">
+        <div class="flex items-start justify-between">
+          <span class="text-2xl" aria-hidden="true">{{ item.icon }}</span>
+          <span class="text-slate-300 dark:text-slate-600 group-hover:text-po33-500 transition-colors"
+                aria-hidden="true">→</span>
         </div>
-      </span>
-      <span slot="not-allowed">
-        <div class="text-red-600 dark:text-red-400 mt-4">
-          HTTPS is required for flashing.
-        </div>
-      </span>
-    </esp-web-install-button>
+        <h3 class="card-title mt-3">{{ item.label }}</h3>
+        <p class="card-text">{{ item.blurb }}</p>
+      </a>
+    {% endfor %}
+  </div>
 
-    <div class="mt-4 text-xs text-slate-500 dark:text-slate-500">
-      Requires Chrome 89+, Edge 89+, or Firefox 113+ over HTTPS.
+  <!-- Community sits below the grid so the product cards stay a clean
+       3×2. These destinations are served by a separate project. -->
+  <a href="/memos/"
+     class="mt-4 card group flex flex-col sm:flex-row sm:items-center
+            sm:justify-between gap-3 hover:border-po33-500 hover:shadow-md">
+    <div>
+      <h3 class="card-title">💬 Community</h3>
+      <p class="card-text">
+        Share sketches on Memos, ask questions on the Forum, and dig
+        through the Wiki.
+      </p>
     </div>
-  </div>
-
-  <div class="mt-6 text-sm text-amber-700 dark:text-amber-400 max-w-2xl mx-auto">
-    <strong>Note:</strong> The <code>firmware.bin</code> shipped on this site is a
-    placeholder. Build the firmware from source with
-    <code>idf.py build</code> and replace the placeholder files in
-    <code>public/firmware/</code> before flashing for real.
-    See the <a href="/docs/" class="underline">docs page</a>.
-  </div>
+    <span class="text-sm font-medium text-po33-600 dark:text-po33-400 shrink-0">
+      Open Memos →
+    </span>
+  </a>
 </section>
 
-<!-- Features -->
-<section class="py-12 border-t border-slate-200 dark:border-slate-800">
-  <h2 class="section-title">Features</h2>
-  <p class="section-lede">
-    Everything you need to make beats in a coffee cup.
-  </p>
-
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    <div class="card">
-      <div class="text-3xl mb-2">🎙️</div>
-      <div class="card-title">40 seconds of sampling</div>
-      <p class="card-text">
-        Mono <code class="text-po33-600">@44100&nbsp;Hz</code> × 16-bit,
-        PSRAM-backed, 16 slots split into 8 drum + 8 melodic voices.
+<!-- ─── Books ─────────────────────────────────────────────────── -->
+<section class="py-10 border-t border-slate-200 dark:border-slate-800">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div>
+      <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100">
+        📖 Two books, free to read
+      </h2>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl">
+        <em>The Maker's Companion</em> (15 chapters on hardware and
+        synthesis) and <em>The PO-33 Musical Companion</em> (17 chapters
+        plus appendices on making music).
       </p>
     </div>
-
-    <div class="card">
-      <div class="text-3xl mb-2">🎼</div>
-      <div class="card-title">16-step sequencer</div>
-      <p class="card-text">
-        16 patterns, 128-song chain mode, 2 parameter locks per step,
-        chromatic pitch shifting on melodic slots.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="text-3xl mb-2">🎛️</div>
-      <div class="card-title">16 punch-in effects</div>
-      <p class="card-text">
-        Loop variants, unison, octave, stutter, scratch, reverse,
-        retrigger, 6/8 quantize, filter sweep, bitcrush — and more.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="text-3xl mb-2">🎹</div>
-      <div class="card-title">AMY synth engine</div>
-      <p class="card-text">
-        Built on
-        <a href="https://github.com/shorepine/amy" target="_blank" rel="noopener"
-           class="text-po33-600 hover:underline">AMY</a>
-        — Juno-6, DX7, partial-breakpoint, and PCM sampler. All your
-        synth voices live next to your samples.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="text-3xl mb-2">📺</div>
-      <div class="card-title">2.4″ TFT UI</div>
-      <p class="card-text">
-        ILI9341 240×320 SPI display with custom 2D draw API.
-        Shows step position, pattern, BPM, slot, FX, and clock.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="text-3xl mb-2">🔌</div>
-      <div class="card-title">USB-C powered</div>
-      <p class="card-text">
-        Or LiPo with deep-sleep wake-on-button. 5&nbsp;min idle →
-        10&nbsp;µA standby. PO-33 battery life, ESP32-S3 horsepower.
-      </p>
-    </div>
+    <a href="/reader/" class="btn-secondary shrink-0">Open the Reader →</a>
   </div>
 </section>
 
-<!-- Quick Start -->
-<section class="py-12 border-t border-slate-200 dark:border-slate-800">
-  <h2 class="section-title">Quick start</h2>
-  <ol class="space-y-4 text-slate-700 dark:text-slate-300 list-decimal list-inside">
-    <li>
-      <strong>Wire up</strong> the dev board — DAC, mic, TFT, button matrix + modifier keys.
-      See the <a href="/hardware/" class="text-po33-600 hover:underline">hardware guide</a>.
-    </li>
-    <li>
-      <strong>Flash</strong> the firmware from this page, or build from source.
-    </li>
-    <li>
-      <strong>Press REC + STEP&nbsp;1</strong> to record a sample into slot 1.
-      <strong>Release REC</strong> to stop.
-    </li>
-    <li>
-      <strong>Press WRITE</strong> to enter write mode, select a sound
-      (<strong>SOUND + STEP&nbsp;N</strong>), then press a
-      <strong>STEP</strong> pad to place it on that step.
-      <strong>Press PLAY</strong> to start the sequencer.
-    </li>
-    <li>
-      <strong>Connect UART @ 115200</strong> for the shell: <code>help</code>,
-      <code>bpm 140</code>, <code>pattern 5</code>, <code>save</code>.
-    </li>
-  </ol>
-</section>
-
-<!-- Reading -->
-<section class="py-12 border-t border-slate-200 dark:border-slate-800">
-  <h2 class="section-title">📖 Read along</h2>
-  <p class="section-lede">
-    Two long-form books live in the project's
-    <a href="/reader/" class="text-po33-600 hover:underline">Reader</a>:
-    chapter-by-chapter, sidebar table of contents, keyboard shortcuts,
-    dark mode.
-  </p>
-  <div class="grid gap-4 md:grid-cols-2">
-    <a href="/reader/makers/"
-       class="card group-hover:border-po33-500">
-      <h3 class="card-title">🔧 The Maker's Companion</h3>
-      <p class="card-text">
-        A 15-chapter study guide pairing the upstream makers book with
-        this firmware. Soldering, oscillators, schematics, sequencers,
-        percussion, the Dogbotophone.
-      </p>
-      <span class="text-sm text-po33-600 dark:text-po33-400 mt-3 inline-block">
-        Start reading →
-      </span>
-    </a>
-    <a href="/reader/music-course/"
-       class="card group-hover:border-po33-500">
-      <h3 class="card-title">🎵 The PO-33 Musical Companion</h3>
-      <p class="card-text">
-        A 17-chapter self-study music course for novices. Rhythm,
-        sampling, slicing, scales, chords, basslines, four genres, song
-        structure, parameter locks, live performance.
-      </p>
-      <span class="text-sm text-po33-600 dark:text-po33-400 mt-3 inline-block">
-        Start reading →
-      </span>
-    </a>
-  </div>
-</section>

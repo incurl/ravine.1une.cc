@@ -6,15 +6,63 @@
         <span class="hidden sm:inline">{{ site.short_name }}</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
-        <a href="/" class="hover:text-po33-600 dark:hover:text-po33-400">Home</a>
-        <a href="/hardware/" class="hover:text-po33-600 dark:hover:text-po33-400">Hardware</a>
-        <a href="/workflow/" class="hover:text-po33-600 dark:hover:text-po33-400">Workflow</a>
-        <a href="/docs/" class="hover:text-po33-600 dark:hover:text-po33-400">Docs</a>
-        <a href="/reader/" class="hover:text-po33-600 dark:hover:text-po33-400">Reader</a>
-        <a href="/download/" class="hover:text-po33-600 dark:hover:text-po33-400">Download</a>
-        <a href="/wiki/" class="hover:text-po33-600 dark:hover:text-po33-400">Wiki</a>
-        <a href="/community/" class="hover:text-po33-600 dark:hover:text-po33-400">Community</a>
+      <nav class="hidden md:flex items-center gap-0.5 text-sm font-medium" aria-label="Primary">
+        {% for item in nav.primary %}
+          {% set active = page.url | navActive(item.match) %}
+          {% set current = page.url | navCurrent(item.href, item.match) %}
+          {% if item.children %}
+            <!-- Home carries the whole PO-33 product: Hardware,
+                 Workflow, Docs, Design, Reader, Download. The word
+                 "Home" still goes to /, while the caret reveals the
+                 secondary sections. -->
+            <div class="relative" data-dropdown>
+              <div class="flex items-center">
+                <a href="{{ item.href }}"
+                   class="nav-link {% if active %}nav-link-active{% endif %}"
+                   {% if current %}aria-current="{{ current }}"{% endif %}>{{ item.label }}</a>
+                <button type="button"
+                        class="nav-caret -ml-1"
+                        data-dropdown-toggle
+                        aria-expanded="false"
+                        aria-controls="home-menu"
+                        aria-label="Show {{ item.childrenLabel }} sections">
+                  <span aria-hidden="true" class="text-xs">▾</span>
+                </button>
+              </div>
+
+              <div id="home-menu"
+                   class="hidden absolute left-0 top-full mt-2 w-72 rounded-xl
+                          border border-slate-200 dark:border-slate-800
+                          bg-white dark:bg-slate-900 shadow-xl p-2 z-50
+                          before:absolute before:inset-x-0 before:-top-2 before:h-2 before:content-['']">
+                <p class="px-3 pt-2 pb-1 text-xs font-mono uppercase tracking-wide
+                          text-slate-500 dark:text-slate-400">
+                  {{ item.childrenLabel }}
+                </p>
+                {% for child in item.children %}
+                  {% set childActive = page.url | navActive(child.match) %}
+                  {% set childCurrent = page.url | navCurrent(child.href, child.match) %}
+                  <a href="{{ child.href }}"
+                     class="nav-submenu-link {% if childActive %}nav-submenu-link-active{% endif %}"
+                     {% if childCurrent %}aria-current="{{ childCurrent }}"{% endif %}>
+                    <span class="flex items-center gap-2 font-semibold
+                                 text-slate-900 dark:text-slate-100">
+                      <span aria-hidden="true">{{ child.icon }}</span>{{ child.label }}
+                    </span>
+                    <span class="mt-0.5 pl-6 text-xs font-normal
+                                 text-slate-500 dark:text-slate-400">
+                      {{ child.desc }}
+                    </span>
+                  </a>
+                {% endfor %}
+              </div>
+            </div>
+          {% else %}
+            <a href="{{ item.href }}"
+               class="nav-link {% if active %}nav-link-active{% endif %}"
+               {% if current %}aria-current="{{ current }}"{% endif %}>{{ item.label }}</a>
+          {% endif %}
+        {% endfor %}
       </nav>
 
       <div class="flex items-center gap-2">
@@ -36,17 +84,32 @@
         </button>
       </div>
     </div>
-
     <div id="nav-mobile"
-         class="md:hidden hidden pb-4 flex-col gap-2 text-sm border-t border-slate-200 dark:border-slate-800">
-      <a href="/" class="py-2 hover:text-po33-600 dark:hover:text-po33-400">Home</a>
-      <a href="/hardware/" class="py-2 hover:text-po33-600 dark:hover:text-po33-400">Hardware</a>
-      <a href="/workflow/" class="py-2 hover:text-po33-600 dark:hover:text-po33-400">Workflow</a>
-      <a href="/docs/" class="py-2 hover:text-po33-600 dark:hover:text-po33-400">Docs</a>
-      <a href="/reader/" class="py-2 hover:text-po33-600 dark:hover:text-po33-400">Reader</a>
-      <a href="/download/" class="py-2 hover:text-po33-600 dark:hover:text-po33-400">Download</a>
-      <a href="/wiki/" class="py-2 hover:text-po33-600 dark:hover:text-po33-400">Wiki</a>
-      <a href="/community/" class="py-2 hover:text-po33-600 dark:hover:text-po33-400">Community</a>
+         class="md:hidden hidden pb-4 text-sm border-t border-slate-200 dark:border-slate-800">
+      <!-- Home group: the PO-33 product sections, indented so the
+           hierarchy is visible without an extra tap. -->
+      <div class="pt-3">
+        <a href="/" class="nav-mobile-link font-semibold">Home</a>
+        <div class="ml-3 mt-1 pl-3 border-l border-slate-200 dark:border-slate-800">
+          {% for child in nav.product %}
+            {% set childActive = page.url | navActive(child.match) %}
+            <a href="{{ child.href }}"
+               class="nav-mobile-sublink {% if childActive %}nav-mobile-sublink-active{% endif %}"
+               {% if childActive %}aria-current="page"{% endif %}>
+              <span aria-hidden="true" class="mr-1">{{ child.icon }}</span>{{ child.label }}
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% for item in nav.primary %}
+        {% if not item.children %}
+          {% set active = page.url | navActive(item.match) %}
+          <a href="{{ item.href }}"
+             class="nav-mobile-link {% if active %}font-semibold text-po33-700 dark:text-po33-300{% endif %}"
+             {% if active %}aria-current="page"{% endif %}>{{ item.label }}</a>
+        {% endif %}
+      {% endfor %}
     </div>
   </div>
 </header>
