@@ -24,7 +24,6 @@ const product = [
     label: "Hardware",
     href: "/hardware/",
     match: ["/hardware/"],
-    icon: "🔌",
     desc: "BOM, wiring, pinout",
     blurb:
       "Bill of materials, the full pinout, and the reference board the " +
@@ -34,7 +33,6 @@ const product = [
     label: "Workflow",
     href: "/workflow/",
     match: ["/workflow/"],
-    icon: "🎚️",
     desc: "Record → sequence → perform",
     blurb:
       "From a blank board to your first beat: sampling, trimming, " +
@@ -44,7 +42,6 @@ const product = [
     label: "Docs",
     href: "/docs/",
     match: ["/docs/"],
-    icon: "📚",
     desc: "Build & shell reference",
     blurb:
       "Build from source, the UART shell reference, and the firmware " +
@@ -54,7 +51,6 @@ const product = [
     label: "Design",
     href: "/design/",
     match: ["/design/"],
-    icon: "📐",
     desc: "Feature map & scorecard",
     blurb:
       "The full design document: every feature mapped to code, " +
@@ -64,7 +60,6 @@ const product = [
     label: "Reader",
     href: "/reader/",
     match: ["/reader/"],
-    icon: "📖",
     desc: "Two long-form books",
     blurb:
       "The Maker's Companion and the PO-33 Musical Companion — " +
@@ -74,7 +69,6 @@ const product = [
     label: "Download",
     href: "/download/",
     match: ["/download/"],
-    icon: "⚡",
     desc: "Flash or grab binaries",
     blurb:
       "One-click browser flashing, the raw binaries, and the source " +
@@ -106,19 +100,16 @@ module.exports = {
     {
       label: "Wiki",
       href: "/wiki/",
-      icon: "📘",
       blurb: "The project knowledge base: design, controls, hardware, music.",
     },
     {
       label: "Memos",
       href: "/memos/",
-      icon: "💬",
       blurb: "Back up, browse, and share the sketches you make on the device.",
     },
     {
       label: "Forum",
       href: "/forum/",
-      icon: "🗣️",
       blurb: "Ask questions, report bugs, and show off your builds.",
     },
   ],

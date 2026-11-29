@@ -5,7 +5,7 @@
    (each chapter is its own URL). On the client, we only need:
 
      1. Scroll-progress bar at the top of the viewport.
-     2. Sidebar toggle on mobile (the ☰ button).
+     2. Sidebar toggle on mobile (the menu button).
      3. Keyboard shortcuts: j / k / ? / [ / g.
      4. Persistent theme: already handled by theme.js; we just
         make sure the <html> class flips when the toggle is

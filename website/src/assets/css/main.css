@@ -2,164 +2,257 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Custom components ─────────────────────────────────────── */
+/* ────────────────────────────────────────────────────────────────
+   Design tokens — see website/DESIGN.md
+   Space-separated RGB triplets so Tailwind's `<alpha-value>`
+   placeholder (bg-canvas/85, text-ink/70, …) keeps working.
+   ──────────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+
+  --c-canvas: 247 244 238;        /* #F7F4EE — warm paper */
+  --c-surface: 253 252 249;       /* #FDFCF9 — cards, menus */
+  --c-surface-muted: 240 236 228; /* #F0ECE4 — hover fills, inset */
+  --c-ink: 31 30 27;              /* #1F1E1B — primary text */
+  --c-ink-soft: 61 58 52;         /* #3D3A34 */
+  --c-muted: 95 90 80;            /* #5F5A50 */
+  --c-faint: 117 111 99;          /* #756F63 */
+  --c-line: 222 216 204;          /* #DED8CC — hairlines */
+  --c-line-strong: 201 194 180;   /* #C9C2B4 */
+  --c-accent: 160 74 46;          /* #A04A2E — clay */
+  --c-accent-strong: 131 58 34;   /* #833A22 */
+  --c-accent-soft: 241 227 216;   /* #F1E3D8 */
+}
+
+.dark {
+  color-scheme: dark;
+
+  --c-canvas: 26 24 21;           /* #1A1815 */
+  --c-surface: 34 31 27;          /* #221F1B */
+  --c-surface-muted: 43 39 34;    /* #2B2722 */
+  --c-ink: 237 233 224;           /* #EDE9E0 */
+  --c-ink-soft: 213 207 196;      /* #D5CFC4 */
+  --c-muted: 181 175 162;         /* #B5AFA2 */
+  --c-faint: 150 144 132;         /* #969084 */
+  --c-line: 58 54 47;             /* #3A362F */
+  --c-line-strong: 80 74 65;      /* #504A41 */
+  --c-accent: 217 151 111;        /* #D9976F */
+  --c-accent-strong: 232 174 138; /* #E8AE8A */
+  --c-accent-soft: 56 37 29;      /* #38251D */
+}
+
+/* ────────────────────────────────────────────────────────────────
+   Base
+   ──────────────────────────────────────────────────────────────── */
+@layer base {
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-size: 1.0625rem; /* 17px — editorial body, DESIGN.md §2.2 */
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif font-normal tracking-tight text-ink;
+  }
+
+  kbd {
+    @apply rounded-sm border border-line bg-surface px-1.5 py-0.5
+           font-mono text-xs text-ink-soft;
+  }
+
+  ::selection {
+    background-color: rgb(var(--c-accent-soft));
+    color: rgb(var(--c-accent-strong));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-accent) / 0.6);
+    outline-offset: 2px;
+  }
+
+  /* One motion budget: honour the user's reduced-motion preference. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ────────────────────────────────────────────────────────────────
+   Components
+   ──────────────────────────────────────────────────────────────── */
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg
-           bg-po33-600 hover:bg-po33-700 text-white font-semibold
-           transition-colors shadow-md hover:shadow-lg
-           focus:outline-none focus:ring-2 focus:ring-po33-400
+    @apply inline-flex items-center justify-center gap-2 rounded-md
+           bg-ink px-5 py-2.5 text-sm font-medium text-canvas
+           transition-colors duration-300 ease-editorial
+           hover:bg-ink-soft
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50
            disabled:opacity-50 disabled:cursor-not-allowed;
   }
+
   .btn-secondary {
-    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg
-           border border-po33-500 text-po33-600 dark:text-po33-400
-           hover:bg-po33-50 dark:hover:bg-po33-900/30 font-medium
-           transition-colors;
+    @apply inline-flex items-center justify-center gap-2 rounded-md
+           border border-line bg-transparent px-5 py-2.5
+           text-sm font-medium text-ink
+           transition-colors duration-300 ease-editorial
+           hover:border-line-strong hover:bg-surface-muted;
   }
+
   .card {
-    @apply rounded-xl border border-slate-200 dark:border-slate-800
-           bg-white dark:bg-slate-900 p-6 shadow-sm hover:shadow-md
-           transition-shadow;
+    @apply rounded-lg border border-line bg-surface p-6;
   }
+
   .card-title {
-    @apply text-lg font-semibold mb-2 text-slate-900 dark:text-slate-100;
+    @apply font-serif text-xl leading-snug text-ink;
   }
+
   .card-text {
-    @apply text-sm text-slate-600 dark:text-slate-400 leading-relaxed;
+    @apply text-sm leading-relaxed text-muted;
   }
+
   .terminal {
-    @apply font-mono text-sm bg-slate-900 text-slate-100
-           border-l-4 border-po33-500 p-4 rounded-md overflow-x-auto;
+    @apply overflow-x-auto rounded-md border border-code-line
+           border-l-2 border-l-po33-500 bg-code-bg p-4
+           font-mono text-sm leading-relaxed text-code-ink;
   }
+
   .section-title {
-    @apply text-3xl md:text-4xl font-bold mb-3
-           text-slate-900 dark:text-slate-100;
+    @apply mb-4 font-serif text-3xl leading-[1.1] tracking-tight
+           text-ink md:text-4xl;
   }
+
   .section-lede {
-    @apply text-lg text-slate-600 dark:text-slate-400 mb-8 max-w-2xl;
+    @apply mb-8 max-w-prose text-lg leading-relaxed text-muted;
   }
+
   .badge {
-    @apply inline-block px-2.5 py-0.5 text-xs font-mono
-           rounded-full bg-po33-100 dark:bg-po33-900/40
-           text-po33-700 dark:text-po33-300;
+    @apply inline-flex items-center rounded-sm border border-line
+           px-2 py-0.5 font-mono text-xs uppercase text-muted;
+    letter-spacing: 0.08em;
   }
 
-  /* ─── Navigation ────────────────────────────────────────────
-   * Shared link styles for the header. Kept in one place so the
-   * desktop bar, the Home dropdown, and the mobile menu stay in
-   * sync. The active variant marks the section the current page
-   * belongs to (e.g. /reader/makers/… highlights Home ▾ → Reader). */
+  .eyebrow {
+    @apply font-mono text-xs uppercase text-muted;
+    letter-spacing: 0.16em;
+  }
+
+  .note {
+    @apply rounded-r-md border-l-2 border-l-accent bg-surface-muted
+           px-4 py-3 text-sm leading-relaxed text-ink-soft;
+  }
+
+  /* ── Navigation ─────────────────────────────────────────────── */
+  .wordmark {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-sm
+           border border-line-strong font-mono text-xs text-ink;
+    letter-spacing: 0.06em;
+  }
+
   .nav-link {
-    @apply inline-flex items-center gap-1.5 px-3 py-2 rounded-md
-           text-slate-700 dark:text-slate-300
-           hover:text-po33-600 dark:hover:text-po33-400
-           hover:bg-slate-100 dark:hover:bg-slate-800
-           transition-colors;
-  }
-  .nav-link-active {
-    @apply text-po33-700 dark:text-po33-300 font-semibold
-           bg-po33-100 dark:bg-po33-900/40;
-  }
-  .nav-caret {
-    @apply inline-flex items-center justify-center w-7 h-7 rounded-md
-           text-slate-500 dark:text-slate-400
-           hover:bg-slate-100 dark:hover:bg-slate-800
-           transition-transform;
-  }
-  .nav-submenu-link {
-    @apply flex flex-col rounded-lg px-3 py-2
-           hover:bg-slate-100 dark:hover:bg-slate-800
-           transition-colors;
-  }
-  .nav-submenu-link-active {
-    @apply bg-po33-100 dark:bg-po33-900/40;
-  }
-  .nav-mobile-link {
-    @apply block py-2 text-slate-700 dark:text-slate-300
-           hover:text-po33-600 dark:hover:text-po33-400;
-  }
-  .nav-mobile-sublink {
-    @apply block py-1.5 text-sm text-slate-600 dark:text-slate-400
-           hover:text-po33-600 dark:hover:text-po33-400;
-  }
-  .nav-mobile-sublink-active {
-    @apply text-po33-700 dark:text-po33-300 font-semibold;
+    @apply inline-flex items-center gap-1.5 rounded-md px-3 py-2
+           text-sm text-muted transition-colors duration-300 ease-editorial
+           hover:bg-surface-muted hover:text-ink;
   }
 
-  /* Home-page hero: a soft orange "ember" radial glow behind the
-   * product image. The gradient is the existing po33 palette (the
-   * same orange that powers the buttons and links), so the image
-   * reads as part of the design language rather than a stock photo
-   * dropped in. The 600→300 → transparent falloff is calibrated so
-   * the glow is strongest behind the device, fading to nothing at
-   * the corners — the image floats on a warm halo. */
-  .ember-glow {
-    position: relative;
-    border-radius: 1rem;
-    background:
-      radial-gradient(ellipse at 50% 45%,
-        rgba(234, 88, 12, 0.35) 0%,
-        rgba(234, 88, 12, 0.18) 35%,
-        rgba(234, 88, 12, 0.00) 70%),
-      linear-gradient(180deg,
-        rgba(15, 23, 42, 0.00) 0%,
-        rgba(15, 23, 42, 0.25) 100%);
-    padding: 1.25rem;
+  .nav-link-active {
+    @apply font-medium text-ink;
+    box-shadow: inset 0 -1px 0 rgb(var(--c-accent));
   }
-  .ember-glow::before {
+
+  .nav-caret {
+    @apply inline-flex h-7 w-7 items-center justify-center rounded-md
+           text-faint transition-colors duration-300 ease-editorial
+           hover:bg-surface-muted hover:text-ink;
+  }
+
+  .nav-submenu-link {
+    @apply flex flex-col rounded-md px-3 py-2
+           transition-colors duration-300 ease-editorial
+           hover:bg-surface-muted;
+  }
+
+  .nav-submenu-link-active {
+    background-color: rgb(var(--c-accent-soft));
+  }
+
+  .nav-mobile-link {
+    @apply block py-2.5 text-muted transition-colors duration-300
+           ease-editorial hover:text-ink;
+  }
+
+  .nav-mobile-sublink {
+    @apply block py-2 text-sm text-muted transition-colors duration-300
+           ease-editorial hover:text-ink;
+  }
+
+  .nav-mobile-sublink-active {
+    @apply font-medium text-ink;
+  }
+
+  /* ── Imagery ────────────────────────────────────────────────── */
+  /* A quiet, bordered frame. No glow, no halo, no hover zoom —
+     the product photograph carries the page on its own. */
+  .media-frame {
+    position: relative;
+    overflow: hidden;
+    padding: 0.5rem;
+    border: 1px solid rgb(var(--c-line));
+    border-radius: 0.75rem;
+    background-color: rgb(var(--c-surface));
+  }
+
+  /* Faint paper grain, only on media frames (DESIGN.md §8). */
+  .media-frame::after {
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: inherit;
-    border: 1px solid rgba(234, 88, 12, 0.25);
     pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    mix-blend-mode: multiply;
   }
-  /* In dark mode the glow stays warm; we just raise the alpha a touch
-   * and switch the border to a slightly warmer hue. */
-  .dark .ember-glow {
-    background:
-      radial-gradient(ellipse at 50% 45%,
-        rgba(251, 146, 60, 0.30) 0%,
-        rgba(234, 88, 12, 0.18) 40%,
-        rgba(15, 23, 42, 0.00) 75%);
+
+  .dark .media-frame::after {
+    opacity: 0.05;
+    mix-blend-mode: soft-light;
   }
-  .dark .ember-glow::before {
-    border-color: rgba(251, 146, 60, 0.30);
-  }
-  .ember-glow img {
-    @apply rounded-lg w-full h-auto;
-    display: block;
-    box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.5),
-                0 8px 20px -8px rgba(234, 88, 12, 0.4);
-    transition: transform 350ms ease;
-  }
-  .ember-glow:hover img {
-    transform: scale(1.015);
+
+  .media-frame img {
+    @apply block h-auto w-full rounded-md;
   }
 }
 
-/* ─── esp-web-tools button styling ──────────────────────────── */
+
+/* ────────────────────────────────────────────────────────────────
+   esp-web-tools button styling
+   ──────────────────────────────────────────────────────────────── */
 esp-web-install-button {
-  --esp-tools-button-color: #ea580c;
-  --esp-tools-button-text-color: #ffffff;
-  --esp-tools-button-border-radius: 0.5rem;
+  --esp-tools-button-color: rgb(var(--c-ink));
+  --esp-tools-button-text-color: rgb(var(--c-canvas));
+  --esp-tools-button-border-radius: 0.375rem;
 }
 
-/* ─── Code highlighting (minimal) ───────────────────────────── */
+/* ────────────────────────────────────────────────────────────────
+   Code highlighting (minimal)
+   ──────────────────────────────────────────────────────────────── */
 .prose code,
 .prose pre {
   font-family: theme("fontFamily.mono");
 }
 .prose pre {
-  @apply bg-slate-900 text-slate-100 p-4 rounded-md overflow-x-auto text-sm;
+  @apply overflow-x-auto rounded-md bg-code-bg p-4 text-sm leading-relaxed text-code-ink;
 }
 .prose code:not(pre code) {
-  @apply bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-sm
-         text-po33-700 dark:text-po33-300;
+  @apply rounded-sm bg-surface-muted px-1.5 py-0.5 text-sm text-accent-strong;
 }
 
-/* ─── Reader shell layout ───────────────────────────────────── */
+/* ────────────────────────────────────────────────────────────────
+   Reader shell layout
+   ──────────────────────────────────────────────────────────────── */
 .reader-shell {
   display: flex;
   align-items: flex-start;
@@ -176,34 +269,36 @@ esp-web-install-button {
   }
 }
 
-/* ─── Reader typography (long-form books) ────────────────────── */
+/* ────────────────────────────────────────────────────────────────
+   Reader typography (long-form books)
+   18px / 1.8 body, serif headings, 68ch measure — DESIGN.md §2
+   ──────────────────────────────────────────────────────────────── */
 .prose-reader {
-  @apply text-slate-800 dark:text-slate-200 leading-relaxed;
-  font-size: 1.0625rem; /* 17px — easier on the eye than 16px for long-form */
+  @apply text-ink-soft;
+  font-size: 1.125rem;
+  line-height: 1.8;
+  max-width: 68ch;
 }
 .prose-reader h1 {
-  @apply text-3xl md:text-4xl font-extrabold mt-2 mb-6
-         text-slate-900 dark:text-slate-100 tracking-tight;
+  @apply mt-2 mb-6 font-serif text-3xl font-normal tracking-tight
+         text-ink md:text-4xl;
 }
 .prose-reader h2 {
-  @apply text-2xl md:text-3xl font-bold mt-12 mb-4 pt-6
-         border-t border-slate-200 dark:border-slate-800
-         text-slate-900 dark:text-slate-100;
+  @apply mt-14 mb-4 border-t border-line pt-8 font-serif text-2xl
+         font-normal text-ink md:text-3xl;
 }
 .prose-reader h3 {
-  @apply text-xl md:text-2xl font-semibold mt-8 mb-3
-         text-slate-900 dark:text-slate-100;
+  @apply mt-8 mb-3 font-serif text-xl text-ink md:text-2xl;
 }
 .prose-reader h4 {
-  @apply text-lg font-semibold mt-6 mb-2
-         text-slate-900 dark:text-slate-100;
+  @apply mt-6 mb-2 font-serif text-lg text-ink;
 }
 .prose-reader p {
-  @apply my-4;
+  @apply my-5;
 }
 .prose-reader ul,
 .prose-reader ol {
-  @apply my-4 ml-6;
+  @apply my-5 ml-6;
 }
 .prose-reader ul {
   list-style: disc;
@@ -212,69 +307,62 @@ esp-web-install-button {
   list-style: decimal;
 }
 .prose-reader li {
-  @apply my-1;
+  @apply my-1.5;
 }
 .prose-reader blockquote {
-  @apply border-l-4 border-po33-500 bg-slate-100 dark:bg-slate-800/50
-         pl-4 pr-4 py-2 my-6 italic text-slate-700 dark:text-slate-300;
+  @apply my-8 rounded-r-sm border-l-2 border-accent bg-surface-muted
+         py-3 pl-4 pr-4 italic text-ink-soft;
 }
 .prose-reader code {
-  @apply font-mono text-sm bg-slate-100 dark:bg-slate-800
-         px-1.5 py-0.5 rounded text-po33-700 dark:text-po33-300;
+  @apply rounded-sm bg-surface-muted px-1.5 py-0.5 font-mono text-sm
+         text-accent-strong;
 }
 .prose-reader pre {
-  @apply font-mono text-sm bg-slate-900 text-slate-100
-         p-4 rounded-md overflow-x-auto my-6;
+  @apply my-6 overflow-x-auto rounded-md border border-code-line
+         bg-code-bg p-4 font-mono text-sm leading-relaxed text-code-ink;
 }
 .prose-reader pre code {
-  @apply bg-transparent text-slate-100 p-0;
+  @apply border-0 bg-transparent p-0 text-code-ink;
 }
 .prose-reader table {
-  @apply w-full my-6 border-collapse text-sm;
+  @apply my-6 w-full border-collapse text-sm;
 }
 .prose-reader th,
 .prose-reader td {
-  @apply border border-slate-300 dark:border-slate-700 px-3 py-2 text-left;
+  @apply border border-line px-3 py-2 text-left;
 }
 .prose-reader th {
-  @apply bg-slate-100 dark:bg-slate-800 font-semibold;
-}
-.prose-reader tr:nth-child(even) td {
-  @apply bg-slate-50 dark:bg-slate-900;
+  @apply bg-surface-muted font-medium;
 }
 .prose-reader a {
-  @apply text-po33-600 dark:text-po33-400 hover:underline;
+  @apply text-accent underline decoration-accent/30 underline-offset-2
+         hover:decoration-accent;
 }
 .prose-reader hr {
-  @apply my-8 border-slate-200 dark:border-slate-800;
+  @apply my-10 border-line;
 }
 .prose-reader img {
-  @apply rounded-md my-6 mx-auto;
+  @apply mx-auto my-8 rounded-md;
 }
 .prose-reader kbd {
-  @apply font-mono text-xs bg-slate-100 dark:bg-slate-800
-         border border-slate-300 dark:border-slate-700
-         px-1.5 py-0.5 rounded shadow-sm;
+  @apply rounded-sm border border-line bg-surface px-1.5 py-0.5 font-mono text-xs;
 }
 .prose-reader strong {
-  @apply font-semibold text-slate-900 dark:text-slate-100;
+  @apply font-semibold text-ink;
 }
 
-/* First paragraph after an h1: slightly larger, drop-cap-ish */
+/* First paragraph after an h1: slightly larger lede. */
 .prose-reader h1 + p {
-  @apply text-lg text-slate-700 dark:text-slate-300;
+  @apply text-lg text-muted;
 }
 
-/* Make in-page anchors have scroll-margin so the fixed navbar doesn't
-   cover them when you jump to a heading. */
+/* Keep in-page anchors clear of the sticky header. */
 .prose-reader :target {
   scroll-margin-top: 5rem;
 }
-
-/* Anchor icon that appears on heading hover (Tailwind plugin
-   would normally do this; we keep it minimal here). */
 .prose-reader h2,
 .prose-reader h3,
 .prose-reader h4 {
   scroll-margin-top: 5rem;
 }
+

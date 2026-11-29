@@ -1,26 +1,27 @@
-<footer class="border-t border-slate-200 dark:border-slate-800 mt-24">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 text-sm">
+<footer class="border-t border-line mt-24">
+  <div class="max-w-5xl mx-auto px-6 sm:px-8 py-12">
+    <div class="grid gap-10 text-sm sm:grid-cols-2 lg:grid-cols-4">
       <!-- Brand + licence -->
       <div class="sm:col-span-2 lg:col-span-1">
-        <a href="/" class="flex items-center gap-2 font-bold text-lg">
-          <span class="inline-block w-8 h-8 rounded bg-po33-600 text-white text-center leading-8 font-mono">P33</span>
-          <span>{{ site.short_name }}</span>
+        <a href="/" class="flex items-center gap-3">
+          <span class="wordmark">P33</span>
+          <span class="font-serif text-lg text-ink">{{ site.short_name }}</span>
         </a>
-        <p class="mt-3 text-slate-600 dark:text-slate-400 max-w-xs">
+        <p class="mt-4 max-w-xs leading-relaxed text-muted">
           {{ site.description }}
         </p>
-        <p class="mt-3 text-slate-500 dark:text-slate-500">
+        <p class="mt-4 text-faint">
           © {{ site.build_year }} {{ site.author }}. Licensed under {{ site.license }}.
         </p>
       </div>
 
       <nav aria-label="PO-33">
-        <h2 class="font-semibold text-slate-900 dark:text-slate-100 mb-3">PO-33</h2>
-        <ul class="space-y-2 text-slate-600 dark:text-slate-400">
+        <h2 class="eyebrow mb-4">PO-33</h2>
+        <ul class="space-y-2.5 text-muted">
           {% for item in nav.product %}
             <li>
-              <a href="{{ item.href }}" class="hover:text-po33-600 dark:hover:text-po33-400">
+              <a href="{{ item.href }}"
+                 class="transition-colors duration-300 ease-editorial hover:text-ink">
                 {{ item.label }}
               </a>
             </li>
@@ -29,11 +30,12 @@
       </nav>
 
       <nav aria-label="Community">
-        <h2 class="font-semibold text-slate-900 dark:text-slate-100 mb-3">Community</h2>
-        <ul class="space-y-2 text-slate-600 dark:text-slate-400">
+        <h2 class="eyebrow mb-4">Community</h2>
+        <ul class="space-y-2.5 text-muted">
           {% for item in nav.community %}
             <li>
-              <a href="{{ item.href }}" class="hover:text-po33-600 dark:hover:text-po33-400">
+              <a href="{{ item.href }}"
+                 class="transition-colors duration-300 ease-editorial hover:text-ink">
                 {{ item.label }}
               </a>
             </li>
@@ -42,12 +44,12 @@
       </nav>
 
       <nav aria-label="Project">
-        <h2 class="font-semibold text-slate-900 dark:text-slate-100 mb-3">Project</h2>
-        <ul class="space-y-2 text-slate-600 dark:text-slate-400">
+        <h2 class="eyebrow mb-4">Project</h2>
+        <ul class="space-y-2.5 text-muted">
           {% for item in nav.project %}
             <li>
               <a href="{{ item.href }}"
-                 class="hover:text-po33-600 dark:hover:text-po33-400"
+                 class="transition-colors duration-300 ease-editorial hover:text-ink"
                  {% if item.external %}target="_blank" rel="noopener"{% endif %}>
                 {{ item.label }}{% if item.external %} ↗{% endif %}
               </a>

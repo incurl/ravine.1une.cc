@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if ch.title %}{{ ch.title }} — {% endif %}{{ site.name }}</title>
   <meta name="description" content="{{ ch.description or site.description }}">
-  <meta name="theme-color" content="#ea580c">
+  <meta name="theme-color" content="#F7F4EE">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="canonical" href="{{ site.canonical_url }}{{ page.url }}">
@@ -18,19 +18,17 @@
 
   <link rel="stylesheet" href="/assets/css/main.css">
 
-  <!-- Inline theme bootstrap to avoid FOUC -->
+  <!-- Inline theme bootstrap to avoid FOUC (paper is the default). -->
   <script>
     (function () {
       const saved = localStorage.getItem('po33-theme');
-      if (saved === 'light') {
-        document.documentElement.classList.remove('dark');
-      } else {
+      if (saved === 'dark') {
         document.documentElement.classList.add('dark');
       }
     })();
   </script>
 </head>
-<body class="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased"
+<body class="min-h-screen bg-canvas text-ink antialiased"
       data-prev="{% if ch.book_prev %}{{ ch.book_prev.url }}{% endif %}"
       data-next="{% if ch.book_next %}{{ ch.book_next.url }}{% endif %}">
 
@@ -47,24 +45,28 @@
   <div class="reader-shell">
 
     <div id="reader-progress"
-         class="fixed top-0 left-0 right-0 h-1 bg-po33-500 z-50 transition-[width] duration-75"
+         class="fixed top-0 left-0 right-0 h-0.5 bg-accent z-50 transition-[width] duration-75"
          style="width: 0%"></div>
 
     <button id="reader-sidebar-toggle"
-            class="md:hidden fixed bottom-4 right-4 z-40 p-3 rounded-full bg-po33-600 text-white shadow-lg"
+            class="md:hidden fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center
+                   justify-center rounded-full bg-ink text-canvas shadow-md"
             aria-label="Toggle chapter list">
-      ☰
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
     </button>
 
     <aside id="reader-sidebar"
-           class="reader-sidebar fixed md:sticky top-16 left-0 h-[calc(100vh-4rem)] w-72 shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-y-auto z-30 transition-transform md:translate-x-0 -translate-x-full">
+           class="reader-sidebar fixed md:sticky top-16 left-0 h-[calc(100vh-4rem)] w-72 shrink-0 border-r border-line bg-surface overflow-y-auto z-30 transition-transform md:translate-x-0 -translate-x-full">
 
-      <div class="p-4 border-b border-slate-200 dark:border-slate-800">
-        <a href="/reader/" class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400 hover:text-po33-600">
+      <div class="p-4 border-b border-line">
+        <a href="/reader/" class="text-xs uppercase text-faint transition-colors duration-300 hover:text-ink" style="letter-spacing:0.08em">
           ← All books
         </a>
-        <h2 class="font-bold text-lg mt-1">{{ ch.book_title }}</h2>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+        <h2 class="mt-2 font-serif text-lg text-ink">{{ ch.book_title }}</h2>
+        <p class="mt-1 text-xs text-faint">
           {{ ch.book_chapter_index | ordinal }} of {{ ch.book_chapters_total }}
           {% if ch.book_current_kind == "introduction" %}· introduction{% endif %}
           {% if ch.book_current_kind == "front" %}· front matter{% endif %}
@@ -77,13 +79,14 @@
           {% for nav_ch in ch.book_all_chapters %}
             <li>
               <a href="{{ nav_ch.url }}"
-                 class="block px-3 py-2 rounded-md transition-colors
+                 class="block rounded-md px-3 py-2 transition-colors duration-300
+                        ease-editorial
                         {% if nav_ch.url == page.url %}
-                          bg-po33-100 dark:bg-po33-900/40 text-po33-700 dark:text-po33-300 font-semibold
+                          bg-accent-soft text-ink font-medium
                         {% else %}
-                          text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800
+                          text-muted hover:bg-surface-muted hover:text-ink
                         {% endif %}">
-                <span class="text-xs text-slate-400 mr-1">{{ loop.index }}.</span>
+                <span class="mr-1 text-xs text-faint">{{ loop.index }}.</span>
                 {{ nav_ch.title }}
               </a>
             </li>
@@ -91,10 +94,10 @@
         </ol>
       </nav>
 
-      <div class="p-4 mt-2 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+      <div class="p-4 mt-2 border-t border-line text-xs text-muted">
         <details>
-          <summary class="cursor-pointer hover:text-po33-600">Keyboard shortcuts</summary>
-          <dl class="mt-2 space-y-1">
+          <summary class="cursor-pointer transition-colors duration-300 hover:text-ink">Keyboard shortcuts</summary>
+          <dl class="mt-2 space-y-1.5">
             <div><kbd>j</kbd> next chapter</div>
             <div><kbd>k</kbd> previous chapter</div>
             <div><kbd>[</kbd> toggle sidebar</div>
@@ -105,12 +108,12 @@
       </div>
     </aside>
 
-    <main class="reader-content flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-8 max-w-4xl">
+    <main class="reader-content flex-1 min-w-0 px-6 sm:px-8 lg:px-12 py-10 max-w-4xl">
       <article class="prose-reader">
         {{ content | safe }}
       </article>
 
-      <nav class="reader-pager mt-12 pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+      <nav class="reader-pager mt-14 pt-6 border-t border-line flex items-center justify-between gap-4">
         {% if ch.book_prev %}
           <a href="{{ ch.book_prev.url }}"
              class="btn-secondary text-sm">
@@ -120,7 +123,7 @@
           <span></span>
         {% endif %}
 
-        <a href="/reader/{{ ch.book_slug }}/" class="text-sm text-slate-500 hover:text-po33-600">
+        <a href="/reader/{{ ch.book_slug }}/" class="text-sm text-muted transition-colors duration-300 hover:text-ink">
           Chapter list
         </a>
 

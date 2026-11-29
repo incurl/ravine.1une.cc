@@ -16,10 +16,7 @@ module.exports = [
       "Teenage Engineering PO-33 with the upstream makers book by the " +
       "same publisher. History, soldering, schematics, oscillators, " +
       "filters, modulation, sequencers, percussion, the Dogbotophone.",
-    cover_color: "po33",
     badge: "Hardware × music",
-    accent: "from-po33-700 to-po33-500",
-    icon: "🔧",
     chapters_expected: 15,
   },
   {
@@ -32,10 +29,7 @@ module.exports = [
       "chords, basslines, four genres (hip-hop, house, techno, lo-fi), " +
       "song structure, pattern chaining, parameter locks, and live " +
       "performance.",
-    cover_color: "sky",
     badge: "Music theory",
-    accent: "from-sky-700 to-sky-500",
-    icon: "🎵",
     chapters_expected: 23, /* 1 front + 1 intro + 17 chapters + 5 appendices */
   },
 ];

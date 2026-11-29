@@ -53,11 +53,24 @@ The `public/firmware/*.bin` files in this repo are placeholders. See
 [`public/firmware/README.md`](./public/firmware/README.md) for the
 build + copy steps.
 
+## Design
+
+The visual system is documented in [`DESIGN.md`](./DESIGN.md): colour tokens,
+type scale, spacing, radii, elevation, motion budget, and the prohibited-effects
+list. Tokens are CSS variables in `src/assets/css/main.css`, exposed to Tailwind
+as `canvas`, `surface`, `ink`, `muted`, `line`, and `accent`. The legacy `slate`
+and `po33` scales are remapped to warm neutrals and muted clay so older markup
+inherits the palette.
+
+Paper (light) is the default; dark mode is an opt-in toggle. There is no
+webfont download — the system serif/sans stacks keep the site self-contained.
+
 ## Layout
 
 ```
 website/
 ├── package.json
+├── DESIGN.md                  # visual system: tokens, type, motion, audit
 ├── .eleventy.js
 ├── tailwind.config.js
 ├── postcss.config.js

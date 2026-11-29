@@ -14,17 +14,17 @@ permalink: /hardware/
   </p>
 </section>
 
-<section class="py-8 border-t border-slate-200 dark:border-slate-800">
-  <h2 class="text-2xl font-bold mb-4">Bill of materials</h2>
-  <p class="text-slate-600 dark:text-slate-400 mb-4">
+<section class="py-8 border-t border-line">
+  <h2 class="text-2xl mb-4">Bill of materials</h2>
+  <p class="text-muted mb-4">
     The full, ordered-by-part-number list (with prices, retailers, and
     required-vs-optional guidance) lives in
-    <code class="text-po33-600">hardware/HARDWARE.md</code> §3.
+    <code class="text-accent">hardware/HARDWARE.md</code> §3.
     The table below is the one-page summary.
   </p>
   <div class="overflow-x-auto">
     <table class="w-full text-sm">
-      <thead class="bg-slate-100 dark:bg-slate-800">
+      <thead class="bg-surface-muted">
         <tr>
           <th class="text-left p-2">#</th>
           <th class="text-left p-2">Component</th>
@@ -34,9 +34,9 @@ permalink: /hardware/
           <th class="text-right p-2">~Cost (USD)</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+      <tbody class="divide-y divide-line">
         <tr>
-          <td class="p-2 font-mono text-slate-500">1</td>
+          <td class="p-2 font-mono text-faint">1</td>
           <td class="p-2">MCU dev board</td>
           <td class="p-2 font-mono">ESP32-S3-WROOM-1-N16R8</td>
           <td class="p-2"><span class="badge">Required</span></td>
@@ -44,7 +44,7 @@ permalink: /hardware/
           <td class="p-2 text-right">$5–$10</td>
         </tr>
         <tr>
-          <td class="p-2 font-mono text-slate-500">2</td>
+          <td class="p-2 font-mono text-faint">2</td>
           <td class="p-2">Audio DAC (I²S out)</td>
           <td class="p-2 font-mono">PCM5102A</td>
           <td class="p-2"><span class="badge">Required</span></td>
@@ -52,7 +52,7 @@ permalink: /hardware/
           <td class="p-2 text-right">$2–$4</td>
         </tr>
         <tr>
-          <td class="p-2 font-mono text-slate-500">3</td>
+          <td class="p-2 font-mono text-faint">3</td>
           <td class="p-2">I²S MEMS microphone</td>
           <td class="p-2 font-mono">INMP441</td>
           <td class="p-2"><span class="badge">Required</span></td>
@@ -60,7 +60,7 @@ permalink: /hardware/
           <td class="p-2 text-right">$2–$5</td>
         </tr>
         <tr>
-          <td class="p-2 font-mono text-slate-500">4</td>
+          <td class="p-2 font-mono text-faint">4</td>
           <td class="p-2">2.4″ TFT display</td>
           <td class="p-2 font-mono">ILI9341 (240×320, SPI)</td>
           <td class="p-2"><span class="badge">Required</span></td>
@@ -68,7 +68,7 @@ permalink: /hardware/
           <td class="p-2 text-right">$4–$8</td>
         </tr>
         <tr>
-          <td class="p-2 font-mono text-slate-500">5</td>
+          <td class="p-2 font-mono text-faint">5</td>
           <td class="p-2">4×4 button matrix</td>
           <td class="p-2 font-mono">16 tactile switches</td>
           <td class="p-2"><span class="badge">Required</span></td>
@@ -76,7 +76,7 @@ permalink: /hardware/
           <td class="p-2 text-right">$2–$4</td>
         </tr>
         <tr>
-          <td class="p-2 font-mono text-slate-500">5b</td>
+          <td class="p-2 font-mono text-faint">5b</td>
           <td class="p-2">Modifier buttons</td>
           <td class="p-2 font-mono">7× 6 mm tactile switches</td>
           <td class="p-2"><span class="badge">Required</span></td>
@@ -84,7 +84,7 @@ permalink: /hardware/
           <td class="p-2 text-right">< $1</td>
         </tr>
         <tr>
-          <td class="p-2 font-mono text-slate-500">7c</td>
+          <td class="p-2 font-mono text-faint">7c</td>
           <td class="p-2">Rotary encoder</td>
           <td class="p-2 font-mono">Alps EC11E (24 detents, click)</td>
           <td class="p-2"><span class="badge">Required</span></td>
@@ -92,7 +92,7 @@ permalink: /hardware/
           <td class="p-2 text-right">$0.50–$1</td>
         </tr>
         <tr>
-          <td class="p-2 font-mono text-slate-500">7b</td>
+          <td class="p-2 font-mono text-faint">7b</td>
           <td class="p-2">Analog knobs (10 kΩ lin.)</td>
           <td class="p-2 font-mono">2× panel-mount pots + knobs</td>
           <td class="p-2">Recommended</td>
@@ -100,7 +100,7 @@ permalink: /hardware/
           <td class="p-2 text-right">$1–$3</td>
         </tr>
         <tr>
-          <td class="p-2 font-mono text-slate-500">6</td>
+          <td class="p-2 font-mono text-faint">6</td>
           <td class="p-2">Speaker</td>
           <td class="p-2 font-mono">4 Ω or 8 Ω, 0.5–3 W</td>
           <td class="p-2">Optional</td>
@@ -108,7 +108,7 @@ permalink: /hardware/
           <td class="p-2 text-right">$2–$5</td>
         </tr>
         <tr>
-          <td class="p-2 font-mono text-slate-500">7</td>
+          <td class="p-2 font-mono text-faint">7</td>
           <td class="p-2">Class-D amp</td>
           <td class="p-2 font-mono">MAX98357A (I²S)</td>
           <td class="p-2">Optional</td>
@@ -116,7 +116,7 @@ permalink: /hardware/
           <td class="p-2 text-right">$6–$10</td>
         </tr>
         <tr>
-          <td class="p-2 font-mono text-slate-500">8</td>
+          <td class="p-2 font-mono text-faint">8</td>
           <td class="p-2">Battery</td>
           <td class="p-2 font-mono">Li-ion 18650 3.7 V 2800 mAh</td>
           <td class="p-2">Recommended</td>
@@ -124,7 +124,7 @@ permalink: /hardware/
           <td class="p-2 text-right">$5–$12</td>
         </tr>
         <tr>
-          <td class="p-2 font-mono text-slate-500">9</td>
+          <td class="p-2 font-mono text-faint">9</td>
           <td class="p-2">Battery charger</td>
           <td class="p-2 font-mono">TP4056 module</td>
           <td class="p-2">Optional (only w/ battery)</td>
@@ -132,7 +132,7 @@ permalink: /hardware/
           <td class="p-2 text-right">$1</td>
         </tr>
         <tr>
-          <td class="p-2 font-mono text-slate-500">10</td>
+          <td class="p-2 font-mono text-faint">10</td>
           <td class="p-2">Status LEDs</td>
           <td class="p-2 font-mono">2× 3 mm LED (REC + PLAY)</td>
           <td class="p-2">Recommended</td>
@@ -140,7 +140,7 @@ permalink: /hardware/
           <td class="p-2 text-right">< $1</td>
         </tr>
         <tr>
-          <td class="p-2 font-mono text-slate-500">11</td>
+          <td class="p-2 font-mono text-faint">11</td>
           <td class="p-2">Jumper wires</td>
           <td class="p-2 font-mono">Dupont F-F, 10 cm, 40-pin ribbon</td>
           <td class="p-2"><span class="badge">Required</span></td>
@@ -148,7 +148,7 @@ permalink: /hardware/
           <td class="p-2 text-right">$1–$2</td>
         </tr>
         <tr>
-          <td class="p-2 font-mono text-slate-500">12</td>
+          <td class="p-2 font-mono text-faint">12</td>
           <td class="p-2">Breadboard</td>
           <td class="p-2 font-mono">830 tie points</td>
           <td class="p-2">Optional (helpful)</td>
@@ -158,27 +158,27 @@ permalink: /hardware/
       </tbody>
     </table>
   </div>
-  <p class="text-slate-600 dark:text-slate-400 mt-4 text-sm">
+  <p class="text-muted mt-4 text-sm">
     <strong>Total cost:</strong> minimal build (1–5, 5b, 7c, 11) ≈ $16–$26;
     with speaker + amp ≈ $25–$40; with battery ≈ $30–$45;
     everything ≈ $35–$60.
-    See <code class="text-po33-600">hardware/HARDWARE.md</code> §3.1.
+    See <code class="text-accent">hardware/HARDWARE.md</code> §3.1.
   </p>
 </section>
 
 
-<section class="py-8 border-t border-slate-200 dark:border-slate-800">
-  <h2 class="text-2xl font-bold mb-4">Pin map</h2>
-  <p class="text-slate-600 dark:text-slate-400 mb-6">
+<section class="py-8 border-t border-line">
+  <h2 class="text-2xl mb-4">Pin map</h2>
+  <p class="text-muted mb-6">
     All pins below are configured in
-    <code class="text-po33-600">main/config.h</code>. Edit there if your
+    <code class="text-accent">main/config.h</code>. Edit there if your
     board differs. Total in-use: <strong>17 GPIOs</strong> + 2 ADC channels
     (matrix 8 + modifiers 7 + encoder 3 + knobs 2 + I²S 6 + TFT 6 +
     sync 2 + LEDs 2 − shared I²S bus). The full GPIO-budget
-    analysis lives in <code class="text-po33-600">hardware/HARDWARE.md</code> §8.4.
+    analysis lives in <code class="text-accent">hardware/HARDWARE.md</code> §8.4.
   </p>
-  <div class="card mb-6 bg-amber-50 dark:bg-amber-900/20 border-amber-300 dark:border-amber-700">
-    <p class="text-sm text-amber-900 dark:text-amber-200">
+  <div class="note mb-6">
+    <p>
       <strong>Two pins are reserved for future USB-MIDI:</strong>
       GPIO&nbsp;20 (was Knob&nbsp;A; moved to GPIO&nbsp;2) and GPIO&nbsp;19
       (was Sync&nbsp;IN; moved to GPIO&nbsp;25).
@@ -193,7 +193,7 @@ permalink: /hardware/
     <div class="card">
       <h3 class="card-title">Audio (PCM5102A + INMP441)</h3>
       <table class="w-full text-sm font-mono mt-3">
-        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+        <tbody class="divide-y divide-line">
           <tr><td class="py-1.5">DAC BCLK</td><td class="py-1.5 text-right">GPIO9</td></tr>
           <tr><td class="py-1.5">DAC LRCK</td><td class="py-1.5 text-right">GPIO10</td></tr>
           <tr><td class="py-1.5">DAC DIN</td><td class="py-1.5 text-right">GPIO8</td></tr>
@@ -207,7 +207,7 @@ permalink: /hardware/
     <div class="card">
       <h3 class="card-title">2.4″ TFT (ILI9341 SPI)</h3>
       <table class="w-full text-sm font-mono mt-3">
-        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+        <tbody class="divide-y divide-line">
           <tr><td class="py-1.5">MOSI</td><td class="py-1.5 text-right">GPIO6</td></tr>
           <tr><td class="py-1.5">SCK</td><td class="py-1.5 text-right">GPIO7</td></tr>
           <tr><td class="py-1.5">CS</td><td class="py-1.5 text-right">GPIO5</td></tr>
@@ -226,7 +226,7 @@ permalink: /hardware/
         modifier keys on their own GPIOs. Internal pull-ups everywhere.
       </p>
       <table class="w-full text-sm font-mono mt-3">
-        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+        <tbody class="divide-y divide-line">
           <tr><td class="py-1.5">Matrix rows</td><td class="py-1.5 text-right">GPIO35, 36, 37, 38</td></tr>
           <tr><td class="py-1.5">Matrix cols</td><td class="py-1.5 text-right">GPIO33, 34, 39, 40</td></tr>
           <tr><td class="py-1.5">SOUND</td><td class="py-1.5 text-right">GPIO11</td></tr>
@@ -246,7 +246,7 @@ permalink: /hardware/
         Two 10&nbsp;kΩ linear pots, read on ADC1 and debounced in software.
       </p>
       <table class="w-full text-sm font-mono mt-3">
-        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+        <tbody class="divide-y divide-line">
           <tr><td class="py-1.5">Knob A</td><td class="py-1.5 text-right">GPIO2 / ADC1_CH1 (was GPIO20; reserved GPIO20 for USB-MIDI)</td></tr>
           <tr><td class="py-1.5">Knob B</td><td class="py-1.5 text-right">GPIO46 / ADC1_CH5</td></tr>
         </tbody>
@@ -256,7 +256,7 @@ permalink: /hardware/
     <div class="card">
       <h3 class="card-title">Sync + LEDs</h3>
       <table class="w-full text-sm font-mono mt-3">
-        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+        <tbody class="divide-y divide-line">
           <tr><td class="py-1.5">Sync OUT</td><td class="py-1.5 text-right">GPIO18</td></tr>
           <tr><td class="py-1.5">Sync IN</td><td class="py-1.5 text-right">GPIO25 (was GPIO19; reserved GPIO19 for USB-MIDI)</td></tr>
           <tr><td class="py-1.5">LED REC</td><td class="py-1.5 text-right">GPIO21</td></tr>
@@ -273,7 +273,7 @@ permalink: /hardware/
         and debounced. Used by the sketch picker.
       </p>
       <table class="w-full text-sm font-mono mt-3">
-        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+        <tbody class="divide-y divide-line">
           <tr><td class="py-1.5">Phase A</td><td class="py-1.5 text-right">GPIO22</td></tr>
           <tr><td class="py-1.5">Phase B</td><td class="py-1.5 text-right">GPIO23</td></tr>
           <tr><td class="py-1.5">Click-switch</td><td class="py-1.5 text-right">GPIO24</td></tr>
@@ -290,29 +290,29 @@ permalink: /hardware/
         the cell voltage into the ADC’s 3.3 V range).
       </p>
       <table class="w-full text-sm font-mono mt-3">
-        <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+        <tbody class="divide-y divide-line">
           <tr><td class="py-1.5">MAX98357A BCLK</td><td class="py-1.5 text-right">GPIO9 (shared w/ DAC)</td></tr>
           <tr><td class="py-1.5">MAX98357A LRCK</td><td class="py-1.5 text-right">GPIO10 (shared w/ DAC)</td></tr>
           <tr><td class="py-1.5">MAX98357A DIN</td><td class="py-1.5 text-right">GPIO8 (shared w/ DAC)</td></tr>
           <tr><td class="py-1.5">Battery ADC</td><td class="py-1.5 text-right">GPIO4 / ADC1_CH3</td></tr>
         </tbody>
       </table>
-      <p class="text-xs text-slate-500 mt-2">
-        In v1 firmware the amp is not driven (F-031 ❌ missing); the
+      <p class="text-xs text-faint mt-2">
+        In v1 firmware the amp is not driven (F-031 missing); the
         battery monitor is optional and the ADC field is reserved.
       </p>
     </div>
   </div>
 </section>
 
-<section class="py-8 border-t border-slate-200 dark:border-slate-800">
-  <h2 class="text-2xl font-bold mb-4">Power</h2>
-  <p class="text-slate-600 dark:text-slate-400 mb-4">
+<section class="py-8 border-t border-line">
+  <h2 class="text-2xl mb-4">Power</h2>
+  <p class="text-muted mb-4">
     The firmware draws ~10&nbsp;µA in deep sleep, so a 1500&nbsp;mAh
     LiPo will last ~6 months on standby. Active power depends on which
     voice engine is running; expect 60–120&nbsp;mA at moderate polyphony.
   </p>
-  <p class="text-slate-600 dark:text-slate-400">
+  <p class="text-muted">
     The 5-minute idle timer drops the chip into deep sleep automatically.
     Any button press wakes it back up — via a GPIO interrupt on the matrix column pins or on any of the seven modifier GPIOs.
   </p>

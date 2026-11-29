@@ -11,24 +11,24 @@ permalink: /design/
     <span class="badge">Markdown</span>
     <span class="badge">v1.1</span>
   </div>
-  <h1 class="section-title">📐 Design Document</h1>
+  <h1 class="section-title">Design Document</h1>
   <p class="section-lede">
     The full feature-design document for the PO-33 K.O! ESP32-S3 firmware:
     every PO-33 feature mapped to a file, every workflow walked through,
     the honest scorecard, the cheat sheet, the FAQ, and the design for
     the optional Wi-Fi / web-binding / sketch-upload (§14) and the
     face-to-face peer-to-peer ESP-NOW sketch-exchange (§15) features.
-    The <a href="#change-log" class="text-po33-600 hover:underline">Change&nbsp;Log</a>
+    The <a href="#change-log" class="text-accent hover:underline">Change&nbsp;Log</a>
     at the bottom records every revision.
   </p>
-  <div class="card flex flex-wrap items-center gap-3 text-sm">
-    <span class="text-slate-600 dark:text-slate-400">
+  <div class="card mt-6 inline-flex flex-wrap items-center gap-3 text-sm">
+    <span class="text-muted">
       Prefer raw markdown?
     </span>
     <a class="btn-secondary text-sm"
        href="{{ site.repo_url }}/blob/main/docs/DESIGN.md"
        target="_blank" rel="noopener">View on GitHub ↗</a>
-    <span class="text-slate-500 dark:text-slate-500 hidden sm:inline">·</span>
+    <span class="text-faint dark:text-faint hidden sm:inline">·</span>
     <a class="btn-secondary text-sm"
        href="{{ site.repo_url }}/commits/main/docs/DESIGN.md"
        target="_blank" rel="noopener">Commit history ↗</a>
@@ -42,6 +42,6 @@ permalink: /design/
      defined in main.css (h1/h2/h3 spacing, blockquote style, table
      rules, kbd badges, etc.) takes over — no extra CSS needed.
      Path is relative to the repo root (one level above website/). -->
-<article class="prose-reader pt-4 border-t border-slate-200 dark:border-slate-800">
+<article class="prose-reader pt-4 border-t border-line">
   {{ "docs/DESIGN.md" | readMarkdown | safe }}
 </article>

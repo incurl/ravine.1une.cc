@@ -12,20 +12,20 @@ permalink: /docs/
   </p>
 </section>
 
-<section class="py-8 border-t border-slate-200 dark:border-slate-800">
-  <h2 class="text-2xl font-bold mb-4">📐 Design document</h2>
-  <p class="text-slate-600 dark:text-slate-400 mb-3">
+<section class="py-8 border-t border-line">
+  <h2 class="text-2xl mb-4">Design document</h2>
+  <p class="text-muted mb-3">
     The full <a href="/design/"
-       class="text-po33-600 hover:underline">PO-33 K.O! design document</a>
+       class="text-accent hover:underline">PO-33 K.O! design document</a>
     — feature-to-code map, workflows, the honest scorecard, the
     cheat-sheet, the FAQ, and the design for the optional Wi-Fi /
     web-binding / sketch-upload (§14) and the face-to-face ESP-NOW
     peer-to-peer sketch-exchange (§15) features. Also available
     <a href="{{ site.repo_url }}/blob/main/docs/DESIGN.md"
        target="_blank" rel="noopener"
-       class="text-po33-600 hover:underline">as raw markdown on GitHub</a>.
+       class="text-accent hover:underline">as raw markdown on GitHub</a>.
   </p>
-  <p class="text-sm text-amber-700 dark:text-amber-400">
+  <p class="note">
     <strong>Recently updated (rev 1.1, 2026-10-17):</strong>
     §15 and §16 were swapped so the Glossary is the last section of the
     document. §15 is now <em>Peer-to-peer sketch exchange over ESP-NOW</em>
@@ -36,14 +36,14 @@ permalink: /docs/
   </p>
 </section>
 
-<section class="py-8 border-t border-slate-200 dark:border-slate-800">
-  <h2 class="text-2xl font-bold mb-4">Building from source</h2>
-  <p class="text-slate-600 dark:text-slate-400 mb-3">
+<section class="py-8 border-t border-line">
+  <h2 class="text-2xl mb-4">Building from source</h2>
+  <p class="text-muted mb-3">
     Requires ESP-IDF v6.0 or newer. AMY sources must be vendored
     under <code>components/amy/src/</code> — see the
     <a href="{{ site.repo_url }}/blob/main/components/amy/README.md"
        target="_blank" rel="noopener"
-       class="text-po33-600 hover:underline">vendor instructions</a>.
+       class="text-accent hover:underline">vendor instructions</a>.
   </p>
   <div class="terminal">
     <span class="text-po33-300">$</span> git clone --recursive https://github.com/espressif/esp-idf.git -b v6.0<br>
@@ -57,9 +57,9 @@ permalink: /docs/
   </div>
 </section>
 
-<section class="py-8 border-t border-slate-200 dark:border-slate-800">
-  <h2 class="text-2xl font-bold mb-4">Populating the firmware binaries</h2>
-  <p class="text-slate-600 dark:text-slate-400 mb-3">
+<section class="py-8 border-t border-line">
+  <h2 class="text-2xl mb-4">Populating the firmware binaries</h2>
+  <p class="text-muted mb-3">
     After <code>idf.py build</code>, copy the four output files into
     <code>website/public/firmware/</code>:
   </p>
@@ -71,40 +71,40 @@ permalink: /docs/
   </div>
 </section>
 
-<section class="py-8 border-t border-slate-200 dark:border-slate-800">
-  <h2 class="text-2xl font-bold mb-4">UART shell reference</h2>
-  <p class="text-slate-600 dark:text-slate-400 mb-3">
+<section class="py-8 border-t border-line">
+  <h2 class="text-2xl mb-4">UART shell reference</h2>
+  <p class="text-muted mb-3">
     Connect at 115 200 baud and press <kbd>Enter</kbd>:
   </p>
   <div class="terminal">
-    <span class="text-po33-300">po33&gt;</span> help          <span class="text-slate-400"># show all commands</span><br>
-    <span class="text-po33-300">po33&gt;</span> play          <span class="text-slate-400"># start sequencer</span><br>
-    <span class="text-po33-300">po33&gt;</span> stop          <span class="text-slate-400"># stop sequencer</span><br>
-    <span class="text-po33-300">po33&gt;</span> bpm 140       <span class="text-slate-400"># set tempo (60..240)</span><br>
-    <span class="text-po33-300">po33&gt;</span> pattern 5     <span class="text-slate-400"># choose pattern 0..15</span><br>
-    <span class="text-po33-300">po33&gt;</span> rec 2         <span class="text-slate-400"># record into slot 2</span><br>
-    <span class="text-po33-300">po33&gt;</span> stoprec       <span class="text-slate-400"># stop recording</span><br>
-    <span class="text-po33-300">po33&gt;</span> free          <span class="text-slate-400"># heap stats</span><br>
-    <span class="text-po33-300">po33&gt;</span> save          <span class="text-slate-400"># persist patterns + samples</span><br>
-    <span class="text-po33-300">po33&gt;</span> load          <span class="text-slate-400"># reload from flash</span><br>
-    <span class="text-po33-300">po33&gt;</span> sleep         <span class="text-slate-400"># enter deep sleep immediately</span>
+    <span class="text-po33-300">po33&gt;</span> help          <span class="text-faint"># show all commands</span><br>
+    <span class="text-po33-300">po33&gt;</span> play          <span class="text-faint"># start sequencer</span><br>
+    <span class="text-po33-300">po33&gt;</span> stop          <span class="text-faint"># stop sequencer</span><br>
+    <span class="text-po33-300">po33&gt;</span> bpm 140       <span class="text-faint"># set tempo (60..240)</span><br>
+    <span class="text-po33-300">po33&gt;</span> pattern 5     <span class="text-faint"># choose pattern 0..15</span><br>
+    <span class="text-po33-300">po33&gt;</span> rec 2         <span class="text-faint"># record into slot 2</span><br>
+    <span class="text-po33-300">po33&gt;</span> stoprec       <span class="text-faint"># stop recording</span><br>
+    <span class="text-po33-300">po33&gt;</span> free          <span class="text-faint"># heap stats</span><br>
+    <span class="text-po33-300">po33&gt;</span> save          <span class="text-faint"># persist patterns + samples</span><br>
+    <span class="text-po33-300">po33&gt;</span> load          <span class="text-faint"># reload from flash</span><br>
+    <span class="text-po33-300">po33&gt;</span> sleep         <span class="text-faint"># enter deep sleep immediately</span>
   </div>
 </section>
 
-<section class="py-8 border-t border-slate-200 dark:border-slate-800">
-  <h2 class="text-2xl font-bold mb-4">Companion reading</h2>
-  <p class="text-slate-600 dark:text-slate-400 mb-3">
+<section class="py-8 border-t border-line">
+  <h2 class="text-2xl mb-4">Companion reading</h2>
+  <p class="text-muted mb-3">
     Two long-form books ship with the project in the dedicated
-    <a href="/reader/" class="text-po33-600 hover:underline">Reader</a>:
+    <a href="/reader/" class="text-accent hover:underline">Reader</a>:
   </p>
-  <ul class="space-y-2 text-slate-600 dark:text-slate-400">
-    <li>· <a href="/reader/makers/" class="text-po33-600 hover:underline">The Maker's Companion</a> — a 15-chapter study guide pairing the upstream makers book with this firmware.</li>
-    <li>· <a href="/reader/music-course/" class="text-po33-600 hover:underline">The PO-33 Musical Companion</a> — a 17-chapter self-study music course for novices.</li>
+  <ul class="space-y-2 text-muted">
+    <li>· <a href="/reader/makers/" class="text-accent hover:underline">The Maker's Companion</a> — a 15-chapter study guide pairing the upstream makers book with this firmware.</li>
+    <li>· <a href="/reader/music-course/" class="text-accent hover:underline">The PO-33 Musical Companion</a> — a 17-chapter self-study music course for novices.</li>
   </ul>
 </section>
 
-<section class="py-8 border-t border-slate-200 dark:border-slate-800">
-  <h2 class="text-2xl font-bold mb-4">Project README</h2>
+<section class="py-8 border-t border-line">
+  <h2 class="text-2xl mb-4">Project README</h2>
   <p>
     <a class="btn-secondary"
        href="{{ site.repo_url }}/blob/main/README.md"

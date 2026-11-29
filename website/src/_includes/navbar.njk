@@ -1,12 +1,12 @@
-<header class="sticky top-0 z-40 backdrop-blur bg-slate-50/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<header class="sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur">
+  <div class="max-w-5xl mx-auto px-6 sm:px-8">
     <div class="flex items-center justify-between h-16">
-      <a href="/" class="flex items-center gap-2 font-bold text-lg">
-        <span class="inline-block w-8 h-8 rounded bg-po33-600 text-white text-center leading-8 font-mono">P33</span>
-        <span class="hidden sm:inline">{{ site.short_name }}</span>
+      <a href="/" class="flex items-center gap-3" aria-label="{{ site.name }} — home">
+        <span class="wordmark">P33</span>
+        <span class="hidden sm:inline font-serif text-lg text-ink">{{ site.short_name }}</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-0.5 text-sm font-medium" aria-label="Primary">
+      <nav class="hidden md:flex items-center gap-1 text-sm" aria-label="Primary">
         {% for item in nav.primary %}
           {% set active = page.url | navActive(item.match) %}
           {% set current = page.url | navCurrent(item.href, item.match) %}
@@ -31,12 +31,10 @@
               </div>
 
               <div id="home-menu"
-                   class="hidden absolute left-0 top-full mt-2 w-72 rounded-xl
-                          border border-slate-200 dark:border-slate-800
-                          bg-white dark:bg-slate-900 shadow-xl p-2 z-50
+                   class="hidden absolute left-0 top-full mt-2 w-72 rounded-lg
+                          border border-line bg-surface p-2 z-50 shadow-md
                           before:absolute before:inset-x-0 before:-top-2 before:h-2 before:content-['']">
-                <p class="px-3 pt-2 pb-1 text-xs font-mono uppercase tracking-wide
-                          text-slate-500 dark:text-slate-400">
+                <p class="px-3 pt-2 pb-1 eyebrow">
                   {{ item.childrenLabel }}
                 </p>
                 {% for child in item.children %}
@@ -45,14 +43,8 @@
                   <a href="{{ child.href }}"
                      class="nav-submenu-link {% if childActive %}nav-submenu-link-active{% endif %}"
                      {% if childCurrent %}aria-current="{{ childCurrent }}"{% endif %}>
-                    <span class="flex items-center gap-2 font-semibold
-                                 text-slate-900 dark:text-slate-100">
-                      <span aria-hidden="true">{{ child.icon }}</span>{{ child.label }}
-                    </span>
-                    <span class="mt-0.5 pl-6 text-xs font-normal
-                                 text-slate-500 dark:text-slate-400">
-                      {{ child.desc }}
-                    </span>
+                    <span class="font-medium text-ink">{{ child.label }}</span>
+                    <span class="mt-0.5 text-xs text-muted">{{ child.desc }}</span>
                   </a>
                 {% endfor %}
               </div>
@@ -67,36 +59,65 @@
 
       <div class="flex items-center gap-2">
         <button id="theme-toggle"
-                class="p-2 rounded-md hover:bg-slate-200 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-po33-500"
+                class="inline-flex h-9 w-9 items-center justify-center rounded-md
+                       text-muted transition-colors duration-300 ease-editorial
+                       hover:bg-surface-muted hover:text-ink"
                 aria-label="Toggle dark mode">
-          <span class="dark:hidden">🌙</span>
-          <span class="hidden dark:inline">☀️</span>
+          <!-- moon (shown in light mode) -->
+          <svg class="block dark:hidden" width="16" height="16" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="1.5"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+          </svg>
+          <!-- sun (shown in dark mode) -->
+          <svg class="hidden dark:block" width="16" height="16" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="1.5"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
         </button>
         <a href="{{ site.repo_url }}"
            class="hidden sm:inline-flex btn-secondary text-sm"
            target="_blank" rel="noopener">GitHub ↗</a>
         <button id="nav-toggle" type="button"
-                class="md:hidden p-2 rounded-md hover:bg-slate-200 dark:hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-po33-500"
+                class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-md
+                       text-muted transition-colors duration-300 ease-editorial
+                       hover:bg-surface-muted hover:text-ink"
                 aria-controls="nav-mobile" aria-expanded="false"
                 aria-label="Toggle navigation menu">
-          <span aria-hidden="true" id="nav-toggle-icon-open">☰</span>
-          <span aria-hidden="true" id="nav-toggle-icon-close" class="hidden">✕</span>
+          <span aria-hidden="true" id="nav-toggle-icon-open">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </span>
+          <span aria-hidden="true" id="nav-toggle-icon-close" class="hidden">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </span>
         </button>
       </div>
     </div>
+
     <div id="nav-mobile"
-         class="md:hidden hidden pb-4 text-sm border-t border-slate-200 dark:border-slate-800">
+         class="md:hidden hidden pb-6 text-sm border-t border-line">
       <!-- Home group: the PO-33 product sections, indented so the
            hierarchy is visible without an extra tap. -->
-      <div class="pt-3">
-        <a href="/" class="nav-mobile-link font-semibold">Home</a>
-        <div class="ml-3 mt-1 pl-3 border-l border-slate-200 dark:border-slate-800">
+      <div class="pt-4">
+        {% set homeCurrent = page.url | navCurrent("/", nav.primary[0].match) %}
+        <a href="/" class="nav-mobile-link font-medium text-ink"
+           {% if homeCurrent %}aria-current="{{ homeCurrent }}"{% endif %}>Home</a>
+        <div class="ml-3 mt-1 pl-3 border-l border-line">
           {% for child in nav.product %}
             {% set childActive = page.url | navActive(child.match) %}
+            {% set childCurrent = page.url | navCurrent(child.href, child.match) %}
             <a href="{{ child.href }}"
                class="nav-mobile-sublink {% if childActive %}nav-mobile-sublink-active{% endif %}"
-               {% if childActive %}aria-current="page"{% endif %}>
-              <span aria-hidden="true" class="mr-1">{{ child.icon }}</span>{{ child.label }}
+               {% if childCurrent %}aria-current="{{ childCurrent }}"{% endif %}>
+              {{ child.label }}
             </a>
           {% endfor %}
         </div>
@@ -105,9 +126,10 @@
       {% for item in nav.primary %}
         {% if not item.children %}
           {% set active = page.url | navActive(item.match) %}
+          {% set current = page.url | navCurrent(item.href, item.match) %}
           <a href="{{ item.href }}"
-             class="nav-mobile-link {% if active %}font-semibold text-po33-700 dark:text-po33-300{% endif %}"
-             {% if active %}aria-current="page"{% endif %}>{{ item.label }}</a>
+             class="nav-mobile-link {% if active %}font-medium text-ink{% endif %}"
+             {% if current %}aria-current="{{ current }}"{% endif %}>{{ item.label }}</a>
         {% endif %}
       {% endfor %}
     </div>
